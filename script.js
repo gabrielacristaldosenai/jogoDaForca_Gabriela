@@ -1,8 +1,15 @@
+let botao = document.querySelector("#sortear");
+
 let palavraSecreta = ["CORUJA", "GIRAFA", "LEOPARDO", "MORANGO", "ABACAXI", "JABUTICABA", "AURORA BOREAL", "SUPERNOVA", "SATURNO", "FRANCISCO", "CECILIA", "MANUELA", "JOAQUIM", "GABRIELA", "RADIO", "CANECA", "MICROFONE", "NORUEGA", "INGLATERRA", "GROELANDIA"];
 let hiddenW = palavraSecreta[Math.floor(Math.random() * palavraSecreta.length)];
 let tentativasRestantes = 7;
 let palavraOculta = [];
 let letrasTentadas = [];
+
+botao.addEventListener("click", sorteio);
+function sorteio(){
+
+}
 
 for (let i = 0; i < hiddenW.length; i++){
     palavraOculta.push(hiddenW[i] === " " ? "-" : "_");
@@ -49,7 +56,7 @@ function testar(){
         statusMensagem.innerHTML = `<p style="color: red;"><strong>PERDEU!</strong> Você foi Enforcado:(.</p>`;
         btn.disabled = true;
         digito.disabled = true;
-    } else if (!palavraOculta.includes("*")){
+    } else if (!palavraOculta.includes("_")){
         statusMensagem.innerHTML = `<p style="color: green;"><strong>GANHOU!</strong> Você fugiu da Forca:).</p>`
         btn.disabled = true;
         digito.disabled = true;
