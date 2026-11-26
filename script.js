@@ -1,6 +1,31 @@
 let botao = document.querySelector("#sortear");
 
-let palavraSecreta = ["CORUJA", "GIRAFA", "LEOPARDO", "MORANGO", "ABACAXI", "JABUTICABA", "AURORA BOREAL", "SUPERNOVA", "SATURNO", "FRANCISCO", "CECILIA", "MANUELA", "JOAQUIM", "GABRIELA", "RADIO", "CANECA", "MICROFONE", "NORUEGA", "INGLATERRA", "GROELANDIA"];
+let palavraSecreta = [
+    "CORUJA", 
+    "GIRAFA", 
+    "LEOPARDO", 
+    "MORANGO", 
+    "ABACAXI", 
+    "JABUTICABA", 
+    "AURORA BOREAL", 
+    "SUPERNOVA", 
+    "SATURNO", 
+    "FRANCISCO", 
+    "CECILIA", 
+    "MANUELA", 
+    "JOAQUIM", 
+    "GABRIELA", 
+    "RADIO", 
+    "CANECA", 
+    "MICROFONE", 
+    "NORUEGA", 
+    "INGLATERRA", 
+    "GROELANDIA",
+    "CIUMES",
+    "PAIXAO",
+    "CURIOSIDADE",
+    "ANSIEDADE"
+];
 let hiddenW = "";
 let tentativasRestantes = 7;
 let palavraOculta = [];
