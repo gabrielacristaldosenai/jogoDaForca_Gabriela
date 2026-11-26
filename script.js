@@ -1,0 +1,57 @@
+let palavraSecreta = ["CORUJA", "GIRAFA", "LEOPARDO", "MORANGO", "ABACAXI", "JABUTICABA", "AURORA BOREAL", "SUPERNOVA", "SATURNO", "FRANCISCO", "CECILIA", "MANUELA", "JOAQUIM", "GABRIELA", "RADIO", "CANECA", "MICROFONE", "NORUEGA", "INGLATERRA", "GROELANDIA"];
+let hiddenW = palavraSecreta[Math.floor(Math.random() * palavraSecreta.length)];
+let tentativasRestantes = 7;
+let palavraOculta = [];
+let letrasTentadas = [];
+
+for (let i = 0; i < hiddenW.length; i++){
+    palavraOculta.push(hiddenW[i] === " " ? "-" : "_");
+}
+
+let palavra = document.querySelector("#palavra");
+palavra.innerHTML = palavraOculta.join(" ");
+
+let tentativa = document.querySelector("#tentativas");
+let descartade = document.querySelector("#descartados");
+let digito = document.querySelector("#campoDigito");
+let btn = document.querySelector("#btnTestar");
+let statusMensagem = document.querySelector("#status");
+
+btn.addEventListener("click", testar);
+
+function testar(){
+    let letra = digito.value.trim().toUpperCase();
+    digito.value = "";
+    digito.focus();
+
+    if (letra == ""){
+        return;
+    }
+
+    letrasTentadas.push(letra);
+    let encontrou = false;
+
+    for (let i = 0; i < hiddenW.length; i++){
+        if (hiddenW[i] == letra){
+            palavraOculta[i] = letra;
+            encontrou = true;
+        }
+    }
+    if (encontrou){
+        palavra.innerHTML = palavraOculta.join(" ");
+    } else{
+        tentativasRestantes--;
+        tentativa.innerHTML = tentativasRestantes;
+        descartade.innerHTML += `${letra}`;
+    }
+
+    if (tentativasRestantes == 0){
+        statusMensagem.innerHTML = `<p style="color: red;"><strong>PERDEU!</strong> Você foi Enforcado:(.</p>`;
+        btn.disabled = true;
+        digito.disabled = true;
+    } else if (!palavraOculta.includes("*")){
+        statusMensagem.innerHTML = `<p style="color: green;"><strong>GANHOU!</strong> Você fugiu da Forca:).</p>`
+        btn.disabled = true;
+        digito.disabled = true;
+    }
+}
